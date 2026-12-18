@@ -23,6 +23,19 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+## Flujo con Git y Pull Requests
+
+- Prohibido hacer `push` directo a `main`.
+- Cada tarea se desarrolla en una rama propia creada desde `main` actualizado:
+  - `git checkout main`
+  - `git pull origin main`
+  - `git switch -c feat/nombre-tarea`
+- Al terminar, sube la rama con `git push -u origin feat/nombre-tarea` y abre una Pull Request hacia `main` (requiere 1 aprobación y `backend-tests` en verde).
+- Si quien revisa pide cambios, se corrigen en esa misma rama y se hace `git push` de nuevo (la PR se actualiza sola).
+- Tras aprobar y mergear (**Squash** o **Rebase**), GitHub borra la rama remota automáticamente. En local actualiza `main` y, si quieres, limpia la rama local:
+  - `git checkout main && git pull origin main`
+  - `git branch -D feat/nombre-tarea`
+
 ## Ejecutar la API en local
 
 Con `(.venv)` activo dentro de `backend/`:
