@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_reequest:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubntu-latest
+    
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v4
+      
+      - name: Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.3"
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute test
+        working-directory: backend
+        run: python -m pytest
