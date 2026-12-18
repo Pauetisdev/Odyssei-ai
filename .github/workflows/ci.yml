@@ -3,21 +3,21 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_reequest:
+  pull_request:
     branches: [main]
 
 jobs:
   backend-tests:
-    runs-on: ubntu-latest
-    
+    runs-on: ubuntu-latest
+
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
-      
-      - name: Set up python
+
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12.3"
+          python-version: "3.12"
 
       - name: Install dependencies
         working-directory: backend
@@ -25,6 +25,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Execute test
+      - name: Execute tests
         working-directory: backend
         run: python -m pytest
